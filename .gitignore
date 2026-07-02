@@ -69,3 +69,12 @@ hs_err_pid*
 
 # 대용량 원본 PDF — 텍스트 MD 버전(krds-uiux-*.md)을 대신 추적, 저장소 비대화 방지
 Docs/*.pdf
+
+# WINGed·로컬 시크릿(비번/authkey 포함) — 커밋 금지
+ver_1/
+ver_2/
+winged-connector.properties
+winged-connector.png
+*-local.yml
+application-db-*-local.yml
+WingedConfig*.java

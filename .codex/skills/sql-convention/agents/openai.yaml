@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQL Convention"
+  short_description: "eGovFrame SQL 작성 규칙(sql-rule)에 맞춰 쿼리 작성·정비"
+  default_prompt: "Use $sql-convention to write/normalize SQL per the eGovFramework sql-rule (uppercase keywords, leading commas, AS aliases, no SELECT *, /* */ comments, bind vars)."
