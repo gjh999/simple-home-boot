@@ -5,32 +5,32 @@
 <mapper namespace="IndvdlSchdulManage">
 
 
-	<resultMap id="IndvdlSchdulManage" type="egovframework.let.cop.smt.sim.service.IndvdlSchdulManageVO">
-		<result property="schdulId" column="SCHDUL_ID"/>
-		<result property="schdulSe" column="SCHDUL_SE"/>
-		<result property="schdulDeptId" column="SCHDUL_DEPT_ID"/>
-		<result property="schdulDeptName" column="SCHDUL_DEPT_NAME"/>
+    <resultMap id="IndvdlSchdulManage" type="egovframework.let.cop.smt.sim.service.IndvdlSchdulManageVO">
+        <result property="schdulId" column="SCHDUL_ID"/>
+        <result property="schdulSe" column="SCHDUL_SE"/>
+        <result property="schdulDeptId" column="SCHDUL_DEPT_ID"/>
+        <result property="schdulDeptName" column="SCHDUL_DEPT_NAME"/>
 
-		<result property="schdulKindCode" column="SCHDUL_KND_CODE"/>
-		<result property="schdulBgnde" column="SCHDUL_BEGINDE"/>
-		<result property="schdulEndde" column="SCHDUL_ENDDE"/>
-		<result property="schdulNm" column="SCHDUL_NM"/>
-		<result property="schdulCn" column="SCHDUL_CN"/>
-		<result property="schdulPlace" column="SCHDUL_PLACE"/>
-		<result property="schdulIpcrCode" column="SCHDUL_IPCR_CODE"/>
-		<result property="schdulChargerId" column="SCHDUL_CHARGER_ID"/>
-		<result property="schdulChargerName" column="SCHDUL_CHARGER_NAME"/>
+        <result property="schdulKindCode" column="SCHDUL_KND_CODE"/>
+        <result property="schdulBgnde" column="SCHDUL_BEGINDE"/>
+        <result property="schdulEndde" column="SCHDUL_ENDDE"/>
+        <result property="schdulNm" column="SCHDUL_NM"/>
+        <result property="schdulCn" column="SCHDUL_CN"/>
+        <result property="schdulPlace" column="SCHDUL_PLACE"/>
+        <result property="schdulIpcrCode" column="SCHDUL_IPCR_CODE"/>
+        <result property="schdulChargerId" column="SCHDUL_CHARGER_ID"/>
+        <result property="schdulChargerName" column="SCHDUL_CHARGER_NAME"/>
 
-		<result property="atchFileId" column="ATCH_FILE_ID"/>
-		<result property="reptitSeCode" column="REPTIT_SE_CODE"/>
-		<result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
-		<result property="frstRegisterId" column="FRST_REGISTER_ID"/>
-		<result property="lastUpdusrPnttm" column="LAST_UPDT_PNTTM"/>
-		<result property="lastUpdusrId" column="LAST_UPDUSR_ID"/>
-	</resultMap>
+        <result property="atchFileId" column="ATCH_FILE_ID"/>
+        <result property="reptitSeCode" column="REPTIT_SE_CODE"/>
+        <result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
+        <result property="frstRegisterId" column="FRST_REGISTER_ID"/>
+        <result property="lastUpdusrPnttm" column="LAST_UPDT_PNTTM"/>
+        <result property="lastUpdusrId" column="LAST_UPDUSR_ID"/>
+    </resultMap>
 
-	<!-- 메인페이지/일정관리조회 -->
-	<select id="selectIndvdlSchdulManageMainList" parameterType="java.util.Map" resultType="egovMap">
+    <!-- 메인페이지/일정관리조회 -->
+    <select id="selectIndvdlSchdulManageMainList" parameterType="java.util.Map" resultType="egovMap">
         SELECT  MAIN.*                                  /* TODO: 컬럼 명시 필요 */
           FROM  (
                 SELECT  TO_CHAR(sysdate, 'YYYY-MM-DD') TO_DAY
@@ -63,10 +63,10 @@
                  ORDER  BY A.FRST_REGIST_PNTTM DESC
                 ) MAIN
          WHERE  ROWNUM &lt; 5
-	</select>
+    </select>
 
-	<!-- 개인일정정보::목록조회 -->
-	<select id="selectIndvdlSchdulManageRetrieve" parameterType="java.util.Map" resultType="egovMap">
+    <!-- 개인일정정보::목록조회 -->
+    <select id="selectIndvdlSchdulManageRetrieve" parameterType="java.util.Map" resultType="egovMap">
         SELECT  A.SCHDUL_ID
               , A.SCHDUL_SE
               , A.SCHDUL_DEPT_ID
@@ -88,33 +88,33 @@
           FROM  TB_SCHDUL_INFO A
          WHERE  1=1
            AND  A.SCHDUL_KND_CODE = '2'
-	 <if test="searchMode != null and searchMode != ''">
-	 <if test="searchMode == &quot;MONTH&quot;">
-		 <if test="searchMonth != null and searchMonth != ''">
+     <if test="searchMode != null and searchMode != ''">
+     <if test="searchMode == &quot;MONTH&quot;">
+         <if test="searchMonth != null and searchMonth != ''">
            AND  (#{searchMonth} BETWEEN SUBSTR(A.SCHDUL_BEGINDE, 1, 6)  AND SUBSTR(A.SCHDUL_ENDDE, 1, 6) )
-		 </if>
-	 </if>
-	 <if test="searchMode == &quot;WEEK&quot;">
+         </if>
+     </if>
+     <if test="searchMode == &quot;WEEK&quot;">
            AND  (
                     ( SUBSTR(A.SCHDUL_BEGINDE,1,8) &gt;= #{schdulBgnde} AND SUBSTR(A.SCHDUL_BEGINDE,1,8) &lt;= #{schdulEndde})
                  OR
                     ( SUBSTR(A.SCHDUL_ENDDE,1,8) &gt;= #{schdulBgnde} AND SUBSTR(A.SCHDUL_BEGINDE,1,8) &lt;= #{schdulEndde})
                 )
-	 </if>
-	 <if test="searchMode == &quot;DAILY&quot;">
+     </if>
+     <if test="searchMode == &quot;DAILY&quot;">
            AND  (#{searchDay} BETWEEN SUBSTR(A.SCHDUL_BEGINDE, 1, 8)  AND SUBSTR(A.SCHDUL_ENDDE, 1, 8) )
-	 </if>
-	 </if>
-	 <if test="searchKeyword != null and searchKeyword != ''">
+     </if>
+     </if>
+     <if test="searchKeyword != null and searchKeyword != ''">
            AND  SCHDUL_SE LIKE CONCAT(CONCAT('%', #{searchKeyword}), '%')
-	 </if>
-	 <if test="schdulSe != null and schdulSe != ''">
+     </if>
+     <if test="schdulSe != null and schdulSe != ''">
            AND  SCHDUL_SE = #{schdulSe}
-	 </if>
-	</select>
+     </if>
+    </select>
 
-	<!-- 개인일정정보::상세보기 -->
-	<select id="selectIndvdlSchdulManageDetailVO" resultMap="IndvdlSchdulManage">
+    <!-- 개인일정정보::상세보기 -->
+    <select id="selectIndvdlSchdulManageDetailVO" resultMap="IndvdlSchdulManage">
         SELECT  A.SCHDUL_ID
               , A.SCHDUL_SE
               , A.SCHDUL_DEPT_ID
@@ -137,10 +137,10 @@
           FROM  TB_SCHDUL_INFO A
          WHERE  1=1
            AND  SCHDUL_ID = #{schdulId}
-	</select>
+    </select>
 
-	<!-- 개인일정정보::목록조회_게시물정보 -->
-	<select id="selectIndvdlSchdulManage" parameterType="comDefaultVO" resultType="egovMap">
+    <!-- 개인일정정보::목록조회_게시물정보 -->
+    <select id="selectIndvdlSchdulManage" parameterType="comDefaultVO" resultType="egovMap">
         SELECT  *                                       /* TODO: 컬럼 명시 필요 */
           FROM  (
                 SELECT  T0.*                            /* TODO: 컬럼 명시 필요 */
@@ -166,40 +166,40 @@
                               , A.REPTIT_SE_CODE
                           FROM  TB_SCHDUL_INFO A
                          WHERE  1=1
-	 <if test="searchKeyword != null and searchKeyword != ''">
+     <if test="searchKeyword != null and searchKeyword != ''">
                            AND  SCHDUL_SE LIKE CONCAT(CONCAT('%', #{searchKeyword}), '%')
-	 </if>
+     </if>
                          ORDER  BY A.FRST_REGIST_PNTTM DESC
                         ) T0
                 )
          WHERE  RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
-	</select>
+    </select>
 
-	<!-- 개인일정정보::목록조회_게시물 총갯수  -->
-	<select id="selectIndvdlSchdulManageCnt" parameterType="comDefaultVO" resultType="int">
+    <!-- 개인일정정보::목록조회_게시물 총갯수  -->
+    <select id="selectIndvdlSchdulManageCnt" parameterType="comDefaultVO" resultType="int">
         SELECT  COUNT(*) totcnt
           FROM  TB_SCHDUL_INFO
          WHERE  1=1
-	 <if test="searchKeyword != null and searchKeyword != ''">
+     <if test="searchKeyword != null and searchKeyword != ''">
            AND  SCHDUL_SE LIKE CONCAT(CONCAT('%', #{searchKeyword}), '%')
-	 </if>
-	</select>
+     </if>
+    </select>
 
 
-	<!-- 개인일정정보::삭제  -->
-	<delete id="deleteDiaryManage">
+    <!-- 개인일정정보::삭제  -->
+    <delete id="deleteDiaryManage">
         DELETE
           FROM  TB_DIARY_INFO
          WHERE  SCHDUL_ID = #{schdulId};
-	</delete>
-	<delete id="deleteIndvdlSchdulManage">
+    </delete>
+    <delete id="deleteIndvdlSchdulManage">
         DELETE
           FROM  TB_SCHDUL_INFO
          WHERE  SCHDUL_ID = #{schdulId};
-	</delete>
+    </delete>
 
-	<!-- 개인일정정보::수정  -->
-	<update id="updateIndvdlSchdulManage">
+    <!-- 개인일정정보::수정  -->
+    <update id="updateIndvdlSchdulManage">
         UPDATE  TB_SCHDUL_INFO
            SET  SCHDUL_SE = #{schdulSe}
               , SCHDUL_DEPT_ID = #{schdulDeptId}
@@ -216,10 +216,10 @@
               , LAST_UPDT_PNTTM = SYSDATETIME
               , LAST_UPDUSR_ID = #{lastUpdusrId}
          WHERE  SCHDUL_ID = #{schdulId}
-	</update>
+    </update>
 
-	<!-- 개인일정정보::상세보기 -->
-	<select id="selectIndvdlSchdulManageDetail" resultType="egovMap">
+    <!-- 개인일정정보::상세보기 -->
+    <select id="selectIndvdlSchdulManageDetail" resultType="egovMap">
         SELECT  A.SCHDUL_ID
               , A.SCHDUL_SE
               , A.SCHDUL_DEPT_ID
@@ -242,10 +242,10 @@
           FROM  TB_SCHDUL_INFO A
          WHERE  1=1
            AND  SCHDUL_ID = #{schdulId}
-	</select>
+    </select>
 
-	<!-- 개인일정정보::입력  -->
-	<insert id="insertIndvdlSchdulManage">
+    <!-- 개인일정정보::입력  -->
+    <insert id="insertIndvdlSchdulManage">
         INSERT  INTO TB_SCHDUL_INFO
               ( SCHDUL_ID
               , SCHDUL_SE
@@ -281,7 +281,7 @@
                 , #{frstRegisterId}
                 , SYSDATETIME
                 , #{lastUpdusrId} )
-	</insert>
+    </insert>
 
 
 </mapper>

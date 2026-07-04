@@ -4,87 +4,87 @@
 <mapper namespace="BBSManageDAO">
 
 
-	<resultMap id="boardList" type="egovframework.let.cop.bbs.domain.model.BoardVO">
-		<result property="bbsId" column="BBS_ID"/>
-		<result property="nttId" column="NTT_ID"/>
-		<result property="nttSj" column="NTT_SJ"/>
-		<result property="frstRegisterId" column="FRST_REGISTER_ID"/>
-		<result property="frstRegisterNm" column="FRST_REGISTER_NM"/>
-		<result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
-		<result property="inqireCo" column="RDCNT"/>
-		<result property="parnts" column="PARNTSCTT_NO"/>
-		<result property="replyAt" column="ANSWER_AT"/>
-		<result property="replyLc" column="ANSWER_LC"/>
-		<result property="useAt" column="USE_AT"/>
-		<result property="atchFileId" column="ATCH_FILE_ID"/>
-		<result property="ntceBgnde" column="NTCE_BGNDE"/>
-		<result property="ntceEndde" column="NTCE_ENDDE"/>
-	</resultMap>
+    <resultMap id="boardList" type="egovframework.let.cop.bbs.domain.model.BoardVO">
+        <result property="bbsId" column="BBS_ID"/>
+        <result property="nttId" column="NTT_ID"/>
+        <result property="nttSj" column="NTT_SJ"/>
+        <result property="frstRegisterId" column="FRST_REGISTER_ID"/>
+        <result property="frstRegisterNm" column="FRST_REGISTER_NM"/>
+        <result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
+        <result property="inqireCo" column="RDCNT"/>
+        <result property="parnts" column="PARNTSCTT_NO"/>
+        <result property="replyAt" column="ANSWER_AT"/>
+        <result property="replyLc" column="ANSWER_LC"/>
+        <result property="useAt" column="USE_AT"/>
+        <result property="atchFileId" column="ATCH_FILE_ID"/>
+        <result property="ntceBgnde" column="NTCE_BGNDE"/>
+        <result property="ntceEndde" column="NTCE_ENDDE"/>
+    </resultMap>
 
-	<resultMap id="boardDetail" type="egovframework.let.cop.bbs.domain.model.BoardVO">
-		<result property="bbsId" column="BBS_ID"/>
-		<result property="nttId" column="NTT_ID"/>
-		<result property="nttSj" column="NTT_SJ"/>
-		<result property="ntcrId" column="NTCR_ID"/>
-		<result property="ntcrNm" column="NTCR_NM"/>
-		<result property="nttNo" column="NTT_NO"/>
-		<result property="nttCn" column="NTT_CN"/>
-		<result property="password" column="PASSWORD"/>
-		<result property="frstRegisterId" column="FRST_REGISTER_ID"/>
-		<result property="frstRegisterNm" column="FRST_REGISTER_NM"/>
-		<result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
-		<result property="ntceBgnde" column="NTCE_BGNDE"/>
-		<result property="ntceEndde" column="NTCE_ENDDE"/>
-		<result property="inqireCo" column="RDCNT"/>
-		<result property="useAt" column="USE_AT"/>
-		<result property="atchFileId" column="ATCH_FILE_ID"/>
-		<result property="parnts" column="PARNTSCTT_NO"/>
-		<result property="replyAt" column="ANSWER_AT"/>
-		<result property="replyLc" column="ANSWER_LC"/>
-		<result property="sortOrdr" column="SORT_ORDR"/>
-		<result property="bbsTyCode" column="BBS_TY_CODE"/>
-		<result property="bbsAttrbCode" column="BBS_ATTRB_CODE"/>
-		<result property="replyPosblAt" column="REPLY_POSBL_AT"/>
-		<result property="fileAtchPosblAt" column="FILE_ATCH_POSBL_AT"/>
-		<result property="posblAtchFileNumber" column="ATCH_POSBL_FILE_NUMBER"/>
-		<result property="bbsNm" column="BBS_NM"/>
-	</resultMap>
+    <resultMap id="boardDetail" type="egovframework.let.cop.bbs.domain.model.BoardVO">
+        <result property="bbsId" column="BBS_ID"/>
+        <result property="nttId" column="NTT_ID"/>
+        <result property="nttSj" column="NTT_SJ"/>
+        <result property="ntcrId" column="NTCR_ID"/>
+        <result property="ntcrNm" column="NTCR_NM"/>
+        <result property="nttNo" column="NTT_NO"/>
+        <result property="nttCn" column="NTT_CN"/>
+        <result property="password" column="PASSWORD"/>
+        <result property="frstRegisterId" column="FRST_REGISTER_ID"/>
+        <result property="frstRegisterNm" column="FRST_REGISTER_NM"/>
+        <result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
+        <result property="ntceBgnde" column="NTCE_BGNDE"/>
+        <result property="ntceEndde" column="NTCE_ENDDE"/>
+        <result property="inqireCo" column="RDCNT"/>
+        <result property="useAt" column="USE_AT"/>
+        <result property="atchFileId" column="ATCH_FILE_ID"/>
+        <result property="parnts" column="PARNTSCTT_NO"/>
+        <result property="replyAt" column="ANSWER_AT"/>
+        <result property="replyLc" column="ANSWER_LC"/>
+        <result property="sortOrdr" column="SORT_ORDR"/>
+        <result property="bbsTyCode" column="BBS_TY_CODE"/>
+        <result property="bbsAttrbCode" column="BBS_ATTRB_CODE"/>
+        <result property="replyPosblAt" column="REPLY_POSBL_AT"/>
+        <result property="fileAtchPosblAt" column="FILE_ATCH_POSBL_AT"/>
+        <result property="posblAtchFileNumber" column="ATCH_POSBL_FILE_NUMBER"/>
+        <result property="bbsNm" column="BBS_NM"/>
+    </resultMap>
 
-	<resultMap id="sortList" type="egovframework.let.cop.bbs.domain.model.BoardVO">
-		<result property="bbsId" column="BBS_ID"/>
-		<result property="nttId" column="NTT_ID"/>
-		<result property="sortOrdr" column="SORT_ORDR"/>
-		<result property="parnts" column="PARNTSCTT_NO"/>
-		<result property="nttNo" column="NTT_NO"/>
-		<result property="replyLc" column="ANSWER_LC"/>
-	</resultMap>
+    <resultMap id="sortList" type="egovframework.let.cop.bbs.domain.model.BoardVO">
+        <result property="bbsId" column="BBS_ID"/>
+        <result property="nttId" column="NTT_ID"/>
+        <result property="sortOrdr" column="SORT_ORDR"/>
+        <result property="parnts" column="PARNTSCTT_NO"/>
+        <result property="nttNo" column="NTT_NO"/>
+        <result property="replyLc" column="ANSWER_LC"/>
+    </resultMap>
 
-	<resultMap id="guestList" type="egovframework.let.cop.bbs.domain.model.BoardVO">
-		<result property="bbsId" column="BBS_ID"/>
-		<result property="nttId" column="NTT_ID"/>
-		<result property="nttSj" column="NTT_SJ"/>
-		<result property="ntcrNm" column="NTCR_NM"/>
-		<result property="password" column="PASSWORD"/>
-		<result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
-		<result property="nttCn" column="NTT_CN"/>
-		<result property="useAt" column="USE_AT"/>
-		<result property="frstRegisterNm" column="FRST_REGISTER_NM"/>
-		<result property="frstRegisterId" column="FRST_REGISTER_ID"/>
-	</resultMap>
+    <resultMap id="guestList" type="egovframework.let.cop.bbs.domain.model.BoardVO">
+        <result property="bbsId" column="BBS_ID"/>
+        <result property="nttId" column="NTT_ID"/>
+        <result property="nttSj" column="NTT_SJ"/>
+        <result property="ntcrNm" column="NTCR_NM"/>
+        <result property="password" column="PASSWORD"/>
+        <result property="frstRegisterPnttm" column="FRST_REGIST_PNTTM"/>
+        <result property="nttCn" column="NTT_CN"/>
+        <result property="useAt" column="USE_AT"/>
+        <result property="frstRegisterNm" column="FRST_REGISTER_NM"/>
+        <result property="frstRegisterId" column="FRST_REGISTER_ID"/>
+    </resultMap>
 
- 	<select id="selectMaxNttId" resultType="java.lang.Long">
+     <select id="selectMaxNttId" resultType="java.lang.Long">
 
         SELECT  NVL(MAX(NTT_ID), 0) + 1 AS NTT_ID
           FROM  TB_BBS
 
- 	</select>
+     </select>
 
-	<insert id="insertBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
-		<selectKey keyProperty="nttNo" resultType="java.lang.Long" order="BEFORE">
+    <insert id="insertBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
+        <selectKey keyProperty="nttNo" resultType="java.lang.Long" order="BEFORE">
         SELECT  NVL(MAX(SORT_ORDR), 0) + 1 AS NTT_NO
           FROM  TB_BBS
          WHERE  BBS_ID = #{bbsId}
-		</selectKey>
+        </selectKey>
 
         INSERT  INTO TB_BBS
               ( NTT_ID
@@ -126,15 +126,15 @@
                 , SYSDATETIME
                 , 'Y' )
 
-	</insert>
+    </insert>
 
-	<insert id="replyBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
-		<selectKey keyProperty="nttNo" resultType="java.lang.Long" order="BEFORE">
+    <insert id="replyBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
+        <selectKey keyProperty="nttNo" resultType="java.lang.Long" order="BEFORE">
         SELECT  NVL(MAX(NTT_NO), 0) + 1 AS NTT_NO
           FROM  TB_BBS
          WHERE  BBS_ID = #{bbsId}
            AND  SORT_ORDR = #{sortOrdr}
-		</selectKey>
+        </selectKey>
 
         INSERT  INTO TB_BBS
               ( NTT_ID
@@ -176,9 +176,9 @@
                 , SYSDATETIME
                 , 'Y' )
 
-	</insert>
+    </insert>
 
-	<select id="selectNoticeListForSort" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultMap="sortList">
+    <select id="selectNoticeListForSort" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultMap="sortList">
 
         SELECT  A.BBS_ID
               , A.NTT_ID
@@ -191,10 +191,10 @@
            AND  A.SORT_ORDR = #{sortOrdr}
          ORDER  BY A.SORT_ORDR DESC, A.NTT_NO ASC
 
-	</select>
+    </select>
 
 
-	<select id="selectBoardArticleList" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultMap="boardList">
+    <select id="selectBoardArticleList" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultMap="boardList">
 
         SELECT  *    /* TODO: 컬럼 명시 필요 */
           FROM  ( SELECT ROWNUM RN, TB.* FROM (
@@ -217,21 +217,21 @@
                   ON A.FRST_REGISTER_ID = B.ESNTL_ID
          WHERE  A.USE_AT = 'Y'
            AND  A.BBS_ID = #{bbsId}
-		<if test="searchCnd == 0">
+        <if test="searchCnd == 0">
            AND  A.NTT_SJ LIKE '%' || #{searchWrd} || '%'
-		</if>
-		<if test="searchCnd == 1">
+        </if>
+        <if test="searchCnd == 1">
            AND  A.NTT_CN LIKE '%' || #{searchWrd} || '%'
-		</if>
-		<if test="searchCnd == 2">
+        </if>
+        <if test="searchCnd == 2">
            AND  B.USER_NM LIKE '%' || #{searchWrd} || '%'
-		</if>
+        </if>
          ORDER  BY A.SORT_ORDR DESC, NTT_NO ASC
                 ) TB ) Z WHERE RN BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
 
-	</select>
+    </select>
 
-	<select id="selectBoardArticleListCnt" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultType="java.lang.Integer">
+    <select id="selectBoardArticleListCnt" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultType="java.lang.Integer">
 
         SELECT  COUNT(A.NTT_ID)
           FROM  TB_BBS A
@@ -239,18 +239,18 @@
                   ON A.FRST_REGISTER_ID = B.ESNTL_ID
          WHERE  A.USE_AT = 'Y'
            AND  A.BBS_ID = #{bbsId}
-		<if test="searchCnd == 0">
+        <if test="searchCnd == 0">
            AND  A.NTT_SJ LIKE '%' || #{searchWrd} || '%'
-		</if>
-		<if test="searchCnd == 1">
+        </if>
+        <if test="searchCnd == 1">
            AND  A.NTT_CN LIKE '%' || #{searchWrd} || '%'
-		</if>
-		<if test="searchCnd == 2">
+        </if>
+        <if test="searchCnd == 2">
            AND  B.USER_NM LIKE '%' || #{searchWrd} || '%'
-		</if>
-	</select>
+        </if>
+    </select>
 
-	<select id="selectBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultMap="boardDetail">
+    <select id="selectBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultMap="boardDetail">
 
         SELECT  A.NTT_SJ
               , A.NTCR_ID
@@ -287,9 +287,9 @@
            AND  A.BBS_ID = #{bbsId}
            AND  A.NTT_ID = #{nttId}
 
-	</select>
+    </select>
 
- 	<update id="updateBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
+     <update id="updateBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
 
         UPDATE  TB_BBS
            SET  NTT_SJ = #{nttSj}
@@ -305,9 +305,9 @@
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
- 	</update>
+     </update>
 
- 	<update id="deleteBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
+     <update id="deleteBoardArticle" parameterType="egovframework.let.cop.bbs.domain.model.Board">
 
         UPDATE  TB_BBS
            SET  NTT_SJ = #{nttSj}
@@ -317,18 +317,18 @@
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
- 	</update>
+     </update>
 
- 	<select id="selectMaxInqireCo" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultType="java.lang.Integer">
+     <select id="selectMaxInqireCo" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultType="java.lang.Integer">
 
         SELECT  NVL(MAX(RDCNT), 0) + 1 AS RDCNT
           FROM  TB_BBS
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
- 	</select>
+     </select>
 
- 	<select id="selectNoticeItemForSort" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultType="java.lang.Long">
+     <select id="selectNoticeItemForSort" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultType="java.lang.Long">
 
         SELECT  NVL(MAX(NTT_NO), 0) + 1 AS NTT_NO
           FROM  TB_BBS
@@ -336,9 +336,9 @@
            AND  SORT_ORDR = #{sortOrdr}
            AND  NTT_ID = #{nttId}
 
- 	</select>
+     </select>
 
- 	<update id="updateInqireCo" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO">
+     <update id="updateInqireCo" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO">
 
         UPDATE  TB_BBS
            SET  RDCNT = NVL(RDCNT, 0) + 1
@@ -347,17 +347,17 @@
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
- 	</update>
+     </update>
 
-	<update id="updateSortOrder" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO">
+    <update id="updateSortOrder" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO">
 
         UPDATE  TB_BBS
            SET  NTT_NO = #{nttNo}
          WHERE  NTT_ID = #{nttId}
 
-	</update>
+    </update>
 
-	<select id="selectGuestList" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultMap="guestList">
+    <select id="selectGuestList" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultMap="guestList">
 
         SELECT  *    /* TODO: 컬럼 명시 필요 */
           FROM  ( SELECT ROWNUM RN, TB.* FROM (
@@ -379,45 +379,45 @@
          ORDER  BY A.SORT_ORDR DESC, A.NTT_NO ASC
                 ) TB ) Z WHERE RN BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
 
-	</select>
+    </select>
 
-	<select id="selectGuestListCnt" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultType="java.lang.Integer">
+    <select id="selectGuestListCnt" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO" resultType="java.lang.Integer">
 
         SELECT  COUNT(NTT_ID)
           FROM  TB_BBS
          WHERE  BBS_ID = #{bbsId}
            AND  USE_AT = 'Y'
 
-	</select>
+    </select>
 
-	<update id="deleteGuestList" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO">
+    <update id="deleteGuestList" parameterType="egovframework.let.cop.bbs.domain.model.BoardVO">
 
         UPDATE  TB_BBS
            SET  USE_AT = 'N'
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
-	</update>
+    </update>
 
-	<select id="getPasswordInf" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultType="java.lang.String">
+    <select id="getPasswordInf" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultType="java.lang.String">
 
         SELECT  PASSWORD
           FROM  TB_BBS
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
-	</select>
+    </select>
 
-	<select id="getParentNttNo" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultType="java.lang.Long">
+    <select id="getParentNttNo" parameterType="egovframework.let.cop.bbs.domain.model.Board" resultType="java.lang.Long">
 
         SELECT  NTT_NO
           FROM  TB_BBS
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{parnts}
 
-	</select>
+    </select>
 
- 	<update id="updateOtherNttNo" parameterType="egovframework.let.cop.bbs.domain.model.Board">
+     <update id="updateOtherNttNo" parameterType="egovframework.let.cop.bbs.domain.model.Board">
 
         UPDATE  TB_BBS
            SET  NTT_NO = NTT_NO + 1
@@ -425,14 +425,14 @@
            AND  SORT_ORDR = #{sortOrdr}
            AND  NTT_NO &gt; #{nttNo}
 
- 	</update>
+     </update>
 
- 	<update id="updateNttNo" parameterType="egovframework.let.cop.bbs.domain.model.Board">
+     <update id="updateNttNo" parameterType="egovframework.let.cop.bbs.domain.model.Board">
 
         UPDATE  TB_BBS
            SET  NTT_NO = #{nttNo}
          WHERE  BBS_ID = #{bbsId}
            AND  NTT_ID = #{nttId}
 
- 	</update>
+     </update>
 </mapper>

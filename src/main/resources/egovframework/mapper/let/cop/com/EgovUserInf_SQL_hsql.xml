@@ -5,234 +5,234 @@
 <mapper namespace="EgovUserInfManageDAO">
 
 
-	<resultMap id="UserInfs" type="egovframework.let.cop.com.service.UserInfVO">
-		<result property="uniqId" column="ESNTL_ID"/>
-		<result property="userId" column="USER_ID"/>
-		<result property="userNm" column="USER_NM"/>
-		<result property="userZip" column="USER_ZIP"/>
-		<result property="userAdres" column="USER_ADRES"/>
-		<result property="userEmail" column="USER_EMAIL"/>
-	</resultMap>
+    <resultMap id="UserInfs" type="egovframework.let.cop.com.service.UserInfVO">
+        <result property="uniqId" column="ESNTL_ID"/>
+        <result property="userId" column="USER_ID"/>
+        <result property="userNm" column="USER_NM"/>
+        <result property="userZip" column="USER_ZIP"/>
+        <result property="userAdres" column="USER_ADRES"/>
+        <result property="userEmail" column="USER_EMAIL"/>
+    </resultMap>
 
-	<resultMap id="UserInfList" type="egovframework.let.cop.com.service.UserInfVO">
-		<result property="uniqId" column="ESNTL_ID"/>
-		<result property="userId" column="USER_ID"/>
-		<result property="userNm" column="USER_NM"/>
-		<result property="userZip" column="USER_ZIP"/>
-		<result property="userAdres" column="USER_ADRES"/>
-		<result property="userEmail" column="USER_EMAIL"/>
-		<result property="useAt" column="USE_AT"/>
-		<result property="deletedAt" column="DELETED_AT"/>
-	</resultMap>
+    <resultMap id="UserInfList" type="egovframework.let.cop.com.service.UserInfVO">
+        <result property="uniqId" column="ESNTL_ID"/>
+        <result property="userId" column="USER_ID"/>
+        <result property="userNm" column="USER_NM"/>
+        <result property="userZip" column="USER_ZIP"/>
+        <result property="userAdres" column="USER_ADRES"/>
+        <result property="userEmail" column="USER_EMAIL"/>
+        <result property="useAt" column="USE_AT"/>
+        <result property="deletedAt" column="DELETED_AT"/>
+    </resultMap>
 
-	<resultMap id="AllUserInfList" type="egovframework.let.cop.com.service.UserInfVO">
-		<result property="uniqId" column="ESNTL_ID"/>
-		<result property="trgetId" column="TRGET_ID"/>
-	</resultMap>
+    <resultMap id="AllUserInfList" type="egovframework.let.cop.com.service.UserInfVO">
+        <result property="uniqId" column="ESNTL_ID"/>
+        <result property="trgetId" column="TRGET_ID"/>
+    </resultMap>
 
- 	<select id="selectUserList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfs">
+     <select id="selectUserList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfs">
 
-			SELECT  ESNTL_ID
-			      , USER_ID
-			      , USER_NM
-			      , USER_ZIP
-			      , USER_ADRES
-			      , USER_EMAIL
-			  FROM  TB_EMPLYR_INFO
-			 WHERE  1=1
+            SELECT  ESNTL_ID
+                  , USER_ID
+                  , USER_NM
+                  , USER_ZIP
+                  , USER_ADRES
+                  , USER_EMAIL
+              FROM  TB_EMPLYR_INFO
+             WHERE  1=1
 
-			<if test="searchCnd == 0">AND
-			        USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
+            <if test="searchCnd == 0">AND
+                    USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
 
-			 ORDER  BY USER_NM
-			 LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
+             ORDER  BY USER_NM
+             LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
 
- 	</select>
+     </select>
 
-	<select id="selectUserListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
+    <select id="selectUserListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
 
-			SELECT  COUNT(ESNTL_ID)
-			  FROM  TB_EMPLYR_INFO
-			 WHERE  1=1
+            SELECT  COUNT(ESNTL_ID)
+              FROM  TB_EMPLYR_INFO
+             WHERE  1=1
 
-			<if test="searchCnd == 0">AND
-			        USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
-	</select>
+            <if test="searchCnd == 0">AND
+                    USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
+    </select>
 
-	<select id="selectCmmntyUserList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
+    <select id="selectCmmntyUserList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
 
-			SELECT  A.ESNTL_ID
-			      , A.USER_ID
-			      , A.USER_NM
-			      , A.USER_ZIP
-			      , A.USER_ADRES
-			      , A.USER_EMAIL
-			      , B.USE_AT
-			      , (SELECT USE_AT FROM TB_CMMNTY WHERE CMMNTY_ID = #{trgetId}) AS DELETED_AT
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CMMNTY_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.CMMNTY_ID = #{trgetId}
+            SELECT  A.ESNTL_ID
+                  , A.USER_ID
+                  , A.USER_NM
+                  , A.USER_ZIP
+                  , A.USER_ADRES
+                  , A.USER_EMAIL
+                  , B.USE_AT
+                  , (SELECT USE_AT FROM TB_CMMNTY WHERE CMMNTY_ID = #{trgetId}) AS DELETED_AT
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CMMNTY_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.CMMNTY_ID = #{trgetId}
 
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
 
-			 ORDER  BY A.USER_NM
-			 LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
+             ORDER  BY A.USER_NM
+             LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
 
- 	</select>
+     </select>
 
-	<select id="selectCmmntyUserListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
+    <select id="selectCmmntyUserListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
 
-			SELECT  COUNT(A.ESNTL_ID)
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CMMNTY_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.CMMNTY_ID = #{trgetId}
+            SELECT  COUNT(A.ESNTL_ID)
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CMMNTY_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.CMMNTY_ID = #{trgetId}
 
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
-	</select>
-
-
-	<select id="selectCmmntyMngrList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
-
-			SELECT  A.ESNTL_ID
-			      , A.USER_ID
-			      , A.USER_NM
-			      , A.USER_ZIP
-			      , A.USER_ADRES
-			      , A.USER_EMAIL
-			      , B.USE_AT
-			      , (SELECT USE_AT FROM TB_CMMNTY WHERE CMMNTY_ID = #{trgetId}) AS DELETED_AT
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CMMNTY_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.MNGR_AT = 'Y'
-			   AND  B.CMMNTY_ID = #{trgetId}
-
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
-
-			 ORDER  BY A.USER_NM
-			 LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
-
- 	</select>
-
-	<select id="selectCmmntyMngrListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
-
-			SELECT  COUNT(A.ESNTL_ID)
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CMMNTY_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.MNGR_AT = 'Y'
-			   AND  B.CMMNTY_ID = #{trgetId}
-
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
-	</select>
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
+    </select>
 
 
-	<select id="selectClubUserList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
+    <select id="selectCmmntyMngrList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
 
-			SELECT  A.ESNTL_ID
-			      , A.USER_ID
-			      , A.USER_NM
-			      , A.USER_ZIP
-			      , A.USER_ADRES
-			      , A.USER_EMAIL
-			      , B.USE_AT
-			      , (SELECT USE_AT FROM TB_CLUB WHERE CLB_ID = #{trgetId}) AS DELETED_AT
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CLUB_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.CLB_ID = #{trgetId}
+            SELECT  A.ESNTL_ID
+                  , A.USER_ID
+                  , A.USER_NM
+                  , A.USER_ZIP
+                  , A.USER_ADRES
+                  , A.USER_EMAIL
+                  , B.USE_AT
+                  , (SELECT USE_AT FROM TB_CMMNTY WHERE CMMNTY_ID = #{trgetId}) AS DELETED_AT
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CMMNTY_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.MNGR_AT = 'Y'
+               AND  B.CMMNTY_ID = #{trgetId}
 
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
 
-			 ORDER  BY A.USER_NM
-			 LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
+             ORDER  BY A.USER_NM
+             LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
 
- 	</select>
+     </select>
 
-	<select id="selectClubUserListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
+    <select id="selectCmmntyMngrListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
 
-			SELECT  COUNT(A.ESNTL_ID)
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CLUB_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.CLB_ID = #{trgetId}
+            SELECT  COUNT(A.ESNTL_ID)
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CMMNTY_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.MNGR_AT = 'Y'
+               AND  B.CMMNTY_ID = #{trgetId}
 
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
-	</select>
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
+    </select>
 
-	<select id="selectClubOprtrList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
 
-			SELECT  A.ESNTL_ID
-			      , A.USER_ID
-			      , A.USER_NM
-			      , A.USER_ZIP
-			      , A.USER_ADRES
-			      , A.USER_EMAIL
-			      , B.USE_AT
-			      , (SELECT USE_AT FROM TB_CLUB WHERE CLB_ID = #{trgetId}) AS DELETED_AT
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CLUB_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.OPRTR_AT = 'Y'
-			   AND  B.CLB_ID = #{trgetId}
+    <select id="selectClubUserList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
 
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
+            SELECT  A.ESNTL_ID
+                  , A.USER_ID
+                  , A.USER_NM
+                  , A.USER_ZIP
+                  , A.USER_ADRES
+                  , A.USER_EMAIL
+                  , B.USE_AT
+                  , (SELECT USE_AT FROM TB_CLUB WHERE CLB_ID = #{trgetId}) AS DELETED_AT
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CLUB_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.CLB_ID = #{trgetId}
 
-			 ORDER  BY A.USER_NM
-			 LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
 
- 	</select>
+             ORDER  BY A.USER_NM
+             LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
 
-	<select id="selectClubOprtrListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
+     </select>
 
-			SELECT  COUNT(A.ESNTL_ID)
-			  FROM  TB_EMPLYR_INFO A
-			      , TB_CLUB_USER B
-			 WHERE  A.ESNTL_ID = B.EMPLYR_ID
-			   AND  B.OPRTR_AT = 'Y'
-			   AND  B.CLB_ID = #{trgetId}
+    <select id="selectClubUserListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
 
-			<if test="searchCnd == 0">AND
-			        A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
-			</if>
-	</select>
+            SELECT  COUNT(A.ESNTL_ID)
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CLUB_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.CLB_ID = #{trgetId}
 
-	<select id="selectAllClubUser" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="AllUserInfList">
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
+    </select>
 
-			SELECT  EMPLYR_ID AS ESNTL_ID
-			      , CLB_ID AS TRGET_ID
-			  FROM  TB_CLUB_USER
-			 WHERE  USE_AT = 'Y'
-			   AND  CLB_ID = #{trgetId}
+    <select id="selectClubOprtrList" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="UserInfList">
 
-	</select>
+            SELECT  A.ESNTL_ID
+                  , A.USER_ID
+                  , A.USER_NM
+                  , A.USER_ZIP
+                  , A.USER_ADRES
+                  , A.USER_EMAIL
+                  , B.USE_AT
+                  , (SELECT USE_AT FROM TB_CLUB WHERE CLB_ID = #{trgetId}) AS DELETED_AT
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CLUB_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.OPRTR_AT = 'Y'
+               AND  B.CLB_ID = #{trgetId}
 
-	<select id="selectAllCmmntyUser" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="AllUserInfList">
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
 
-			SELECT  EMPLYR_ID AS ESNTL_ID
-			      , CMMNTY_ID AS TRGET_ID
-			  FROM  TB_CMMNTY_USER
-			 WHERE  USE_AT = 'Y'
-			   AND  CMMNTY_ID = #{trgetId}
+             ORDER  BY A.USER_NM
+             LIMIT  #{recordCountPerPage} OFFSET #{firstIndex}
 
-	</select>
+     </select>
+
+    <select id="selectClubOprtrListCnt" parameterType="egovframework.let.cop.com.service.UserInfVO" resultType="java.lang.Integer">
+
+            SELECT  COUNT(A.ESNTL_ID)
+              FROM  TB_EMPLYR_INFO A
+                  , TB_CLUB_USER B
+             WHERE  A.ESNTL_ID = B.EMPLYR_ID
+               AND  B.OPRTR_AT = 'Y'
+               AND  B.CLB_ID = #{trgetId}
+
+            <if test="searchCnd == 0">AND
+                    A.USER_NM LIKE CONCAT ('%', #{searchWrd},'%')
+            </if>
+    </select>
+
+    <select id="selectAllClubUser" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="AllUserInfList">
+
+            SELECT  EMPLYR_ID AS ESNTL_ID
+                  , CLB_ID AS TRGET_ID
+              FROM  TB_CLUB_USER
+             WHERE  USE_AT = 'Y'
+               AND  CLB_ID = #{trgetId}
+
+    </select>
+
+    <select id="selectAllCmmntyUser" parameterType="egovframework.let.cop.com.service.UserInfVO" resultMap="AllUserInfList">
+
+            SELECT  EMPLYR_ID AS ESNTL_ID
+                  , CMMNTY_ID AS TRGET_ID
+              FROM  TB_CMMNTY_USER
+             WHERE  USE_AT = 'Y'
+               AND  CMMNTY_ID = #{trgetId}
+
+    </select>
 
 </mapper>

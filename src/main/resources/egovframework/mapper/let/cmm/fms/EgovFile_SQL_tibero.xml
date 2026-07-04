@@ -4,31 +4,31 @@
 <mapper namespace="FileManageDAO">
 
 
-	<resultMap id="fileList" type="egovframework.com.cmm.service.FileVO">
-		<result property="atchFileId" column="ATCH_FILE_ID"/>
-		<result property="fileCn" column="FILE_CN"/>
-		<result property="fileExtsn" column="FILE_EXTSN"/>
-		<result property="fileMg" column="FILE_SIZE"/>
-		<result property="fileSn" column="FILE_SN"/>
-		<result property="fileStreCours" column="FILE_STRE_COURS"/>
-		<result property="orignlFileNm" column="ORIGNL_FILE_NM"/>
-		<result property="streFileNm" column="STRE_FILE_NM"/>
-		<result property="creatDt" column="CREAT_DT"/>
-	</resultMap>
+    <resultMap id="fileList" type="egovframework.com.cmm.service.FileVO">
+        <result property="atchFileId" column="ATCH_FILE_ID"/>
+        <result property="fileCn" column="FILE_CN"/>
+        <result property="fileExtsn" column="FILE_EXTSN"/>
+        <result property="fileMg" column="FILE_SIZE"/>
+        <result property="fileSn" column="FILE_SN"/>
+        <result property="fileStreCours" column="FILE_STRE_COURS"/>
+        <result property="orignlFileNm" column="ORIGNL_FILE_NM"/>
+        <result property="streFileNm" column="STRE_FILE_NM"/>
+        <result property="creatDt" column="CREAT_DT"/>
+    </resultMap>
 
-	<resultMap id="fileDetail" type="egovframework.com.cmm.service.FileVO">
-		<result property="atchFileId" column="ATCH_FILE_ID"/>
-		<result property="fileCn" column="FILE_CN"/>
-		<result property="fileExtsn" column="FILE_EXTSN"/>
-		<result property="fileMg" column="FILE_SIZE"/>
-		<result property="fileSn" column="FILE_SN"/>
-		<result property="fileStreCours" column="FILE_STRE_COURS"/>
-		<result property="orignlFileNm" column="ORIGNL_FILE_NM"/>
-		<result property="streFileNm" column="STRE_FILE_NM"/>
-	</resultMap>
+    <resultMap id="fileDetail" type="egovframework.com.cmm.service.FileVO">
+        <result property="atchFileId" column="ATCH_FILE_ID"/>
+        <result property="fileCn" column="FILE_CN"/>
+        <result property="fileExtsn" column="FILE_EXTSN"/>
+        <result property="fileMg" column="FILE_SIZE"/>
+        <result property="fileSn" column="FILE_SN"/>
+        <result property="fileStreCours" column="FILE_STRE_COURS"/>
+        <result property="orignlFileNm" column="ORIGNL_FILE_NM"/>
+        <result property="streFileNm" column="STRE_FILE_NM"/>
+    </resultMap>
 
 
-	<select id="FileManageDAO.selectFileList" parameterType="FileVO" resultMap="fileList">
+    <select id="FileManageDAO.selectFileList" parameterType="FileVO" resultMap="fileList">
 
         SELECT  A.ATCH_FILE_ID
               , B.FILE_CN
@@ -46,9 +46,9 @@
            AND  A.USE_AT = 'Y'
          ORDER  BY B.FILE_SN
 
-	</select>
+    </select>
 
-	<insert id="FileManageDAO.insertFileMaster" parameterType="FileVO">
+    <insert id="FileManageDAO.insertFileMaster" parameterType="FileVO">
 
         INSERT  INTO TB_FILE
               ( ATCH_FILE_ID
@@ -58,9 +58,9 @@
                 , SYSDATE
                 , 'Y' )
 
-	</insert>
+    </insert>
 
-	<insert id="FileManageDAO.insertFileDetail" parameterType="FileVO">
+    <insert id="FileManageDAO.insertFileDetail" parameterType="FileVO">
 
         INSERT  INTO TB_FILE_DETAIL
               ( ATCH_FILE_ID
@@ -80,26 +80,26 @@
                 , #{fileMg}
                 , #{fileCn} )
 
-	</insert>
+    </insert>
 
-	<delete id="FileManageDAO.deleteFileDetail" parameterType="FileVO">
+    <delete id="FileManageDAO.deleteFileDetail" parameterType="FileVO">
 
         DELETE
           FROM  TB_FILE_DETAIL
          WHERE  ATCH_FILE_ID = #{atchFileId}
            AND  FILE_SN = #{fileSn}
 
-	</delete>
+    </delete>
 
-	<select id="FileManageDAO.getMaxFileSN" parameterType="FileVO" resultType="java.lang.Integer">
+    <select id="FileManageDAO.getMaxFileSN" parameterType="FileVO" resultType="java.lang.Integer">
 
         SELECT  NVL(MAX(FILE_SN),0)+1 AS FILE_SN
           FROM  TB_FILE_DETAIL
          WHERE  ATCH_FILE_ID = #{atchFileId}
 
-	</select>
+    </select>
 
-	<select id="FileManageDAO.selectFileInf" parameterType="FileVO" resultMap="fileDetail">
+    <select id="FileManageDAO.selectFileInf" parameterType="FileVO" resultMap="fileDetail">
 
         SELECT  ATCH_FILE_ID
               , FILE_CN
@@ -113,17 +113,17 @@
          WHERE  ATCH_FILE_ID = #{atchFileId}
            AND  FILE_SN = #{fileSn}
 
-	</select>
+    </select>
 
-	<update id="FileManageDAO.deleteCOMTNFILE" parameterType="FileVO">
+    <update id="FileManageDAO.deleteCOMTNFILE" parameterType="FileVO">
 
         UPDATE  TB_FILE
            SET  USE_AT = 'N'
          WHERE  ATCH_FILE_ID = #{atchFileId}
 
-	</update>
+    </update>
 
-	<select id="FileManageDAO.selectFileListByFileNm" parameterType="FileVO" resultMap="fileList">
+    <select id="FileManageDAO.selectFileListByFileNm" parameterType="FileVO" resultMap="fileList">
 
         /* TODO: 컬럼 명시 필요 */
         SELECT  *
@@ -153,9 +153,9 @@
                 )
          WHERE  rn BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
 
-	</select>
+    </select>
 
-	<select id="FileManageDAO.selectFileListCntByFileNm" parameterType="FileVO" resultType="java.lang.Integer">
+    <select id="FileManageDAO.selectFileListCntByFileNm" parameterType="FileVO" resultType="java.lang.Integer">
 
         SELECT  COUNT(A.ATCH_FILE_ID)
           FROM  TB_FILE         A
@@ -169,9 +169,9 @@
            AND  B.ORIGNL_FILE_NM LIKE '%' || #{searchWrd} || '%'
         </if>
 
-	</select>
+    </select>
 
-	<select id="FileManageDAO.selectImageFileList" parameterType="FileVO" resultMap="fileList">
+    <select id="FileManageDAO.selectImageFileList" parameterType="FileVO" resultMap="fileList">
 
         SELECT  A.ATCH_FILE_ID
               , B.FILE_CN
@@ -190,6 +190,6 @@
            AND  A.USE_AT = 'Y'
          ORDER  BY B.FILE_SN
 
-	</select>
+    </select>
 
 </mapper>
