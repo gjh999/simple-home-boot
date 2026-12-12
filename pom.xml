@@ -345,6 +345,15 @@
 		<directory>${basedir}/target</directory>
 		<finalName>${project.artifactId}-${project.version}</finalName>
 		<plugins>
+			<plugin>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>**/*.bak</exclude>
+						<exclude>**/*.bak.*</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
 			<!-- war 배포 시 maven-war-plugin 주석 해제 -->
 			<!--<plugin>
             	<groupId>org.apache.maven.plugins</groupId>
